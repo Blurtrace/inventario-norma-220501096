@@ -1,0 +1,17 @@
+{
+  "name": "inventario-app",
+  "version": "1.0.0",
+  "description": "Sistema web de control de inventario con punto de reorden",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

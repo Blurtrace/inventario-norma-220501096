@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control de inventario</title>
+  <link rel="icon" href="icono.svg">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <main id="ingreso" class="ingreso" hidden>
+    <form id="form-ingreso" class="tarjeta">
+      <h1>Control de inventario</h1>
+      <label>Usuario <input name="usuario" autocomplete="username" required></label>
+      <label>Clave <input name="clave" type="password" autocomplete="current-password" required></label>
+      <p class="error" role="alert"></p>
+      <button class="principal">Ingresar</button>
+    </form>
+  </main>
+
+  <div id="aplicacion" hidden>
+    <header>
+      <strong>Control de inventario</strong>
+      <nav>
+        <button data-vista="resumen">Resumen</button>
+        <button data-vista="productos">Productos</button>
+        <button data-vista="movimientos">Movimientos</button>
+      </nav>
+      <span id="quien"></span>
+      <button id="salir">Salir</button>
+    </header>
+
+    <main>
+      <p id="aviso" role="status" hidden></p>
+
+      <section id="vista-resumen">
+        <h1>Resumen</h1>
+        <dl id="cifras"></dl>
+        <h2>Productos por pedir</h2>
+        <div class="tabla"><table>
+          <thead><tr><th>Código</th><th>Producto</th><th class="num">Stock</th><th class="num">Punto de reorden</th><th class="num">Cantidad a pedir</th></tr></thead>
+          <tbody id="por-pedir"></tbody>
+        </table></div>
+      </section>
+
+      <section id="vista-productos" hidden>
+        <div class="titulo"><h1>Productos</h1><button id="nuevo" class="principal solo-admin">Nuevo producto</button></div>
+        <label class="buscar">Buscar por código o nombre <input id="buscar" type="search"></label>
+        <div class="tabla"><table>
+          <thead><tr><th>Código</th><th>Producto</th><th class="num">Precio</th><th class="num">Stock</th><th>Estado</th><th class="solo-admin">Acciones</th></tr></thead>
+          <tbody id="lista-productos"></tbody>
+        </table></div>
+      </section>
+
+      <section id="vista-movimientos" hidden>
+        <h1>Movimientos</h1>
+        <form id="form-movimiento" class="tarjeta fila">
+          <label>Producto <select name="producto_id" required></select></label>
+          <label>Tipo <select name="tipo"><option value="entrada">Entrada</option><option value="salida">Salida</option></select></label>
+          <label>Cantidad <input name="cantidad" type="number" min="1" step="1" required></label>
+          <label>Nota <input name="nota" maxlength="200"></label>
+          <button class="principal">Registrar</button>
+          <p class="error" role="alert"></p>
+        </form>
+        <div class="tabla"><table>
+          <thead><tr><th>Fecha</th><th>Producto</th><th>Tipo</th><th class="num">Cantidad</th><th>Nota</th><th>Usuario</th></tr></thead>
+          <tbody id="lista-movimientos"></tbody>
+        </table></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="dialogo-producto">
+    <form id="form-producto">
+      <h2></h2>
+      <div class="rejilla">
+        <label>Código <input name="codigo" required maxlength="20"></label>
+        <label>Nombre <input name="nombre" required maxlength="100"></label>
+        <label>Precio (pesos) <input name="precio" type="number" min="0" required></label>
+        <label>Demanda diaria <input name="demanda_diaria" type="number" min="0" required></label>
+        <label>Días de entrega <input name="dias_entrega" type="number" min="0" required></label>
+        <label>Stock de seguridad <input name="stock_seguridad" type="number" min="0" required></label>
+        <label>Stock máximo <input name="stock_maximo" type="number" min="1" required></label>
+      </div>
+      <p class="error" role="alert"></p>
+      <div class="botones"><button type="button" data-cerrar>Cancelar</button><button class="principal">Guardar</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dialogo-retirar">
+    <form id="form-retirar">
+      <h2>Retirar producto</h2>
+      <p class="explica"></p>
+      <p class="error" role="alert"></p>
+      <div class="botones"><button type="button" data-cerrar>Cancelar</button><button class="principal">Retirar</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
